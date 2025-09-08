@@ -2,46 +2,87 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { FileBadge, Upload, Rocket } from "lucide-react";
 
 const steps = [
-  { t: "Pre-Qualification (soft pull)", d: "Share your full report PDF. No hard inquiry for pre-qual." },
-  { t: "Upload Documents (secure)", d: "Bank statements & ID help us match you to the best lenders." },
-  { t: "Get Funded (24–72 hrs)", d: "Once approved and docs complete, funds can land fast." },
+  { t: "Pre-Qualification (soft pull)", d: "Upload your full credit report PDF. No hard inquiry for pre-qual.", Icon: FileBadge },
+  { t: "Upload Documents (secure)", d: "Bank statements & ID help us match you to the best lenders.", Icon: Upload },
+  { t: "Get Funded (24–72 hrs)", d: "Once approved and docs are complete, funds can land fast.", Icon: Rocket },
 ];
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 14, scale: 0.98 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: "easeOut" } },
+};
 
 export default function HowItWorksPreview() {
   return (
-    <>
-      <ol className="grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => (
+    <section className="relative">
+      {/* Desktop connector line */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+        className="hidden md:block absolute left-1/2 top-16 z-0 h-1 w-[72%] -translate-x-1/2 bg-[var(--brand-yellow)]/60 rounded-full"
+        aria-hidden
+      />
+
+      <motion.ol
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+        className="relative grid gap-5 md:grid-cols-3"
+      >
+        {steps.map(({ t, d, Icon }, i) => (
           <motion.li
-            key={s.t}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className="p-5 rounded-xl2 bg-[var(--brand-surface)] border border-white/10"
+            key={t}
+            variants={item}
+            whileHover={{ y: -3 }}
+            className="relative z-10 rounded-xl2 bg-white border border-[var(--brand-border)] shadow-soft p-5"
           >
-            <div className="text-brand-muted text-sm mb-2">Step {i + 1}</div>
-            <div className="font-semibold">{s.t}</div>
-            <p className="mt-2 text-sm text-brand-muted">{s.d}</p>
+            {/* Number badge + icon pill */}
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--brand-yellow)] text-[var(--brand-navy)] font-bold">
+                {i + 1}
+              </span>
+              <div className="grid h-10 w-10 place-items-center rounded-xl2 bg-[var(--brand-navy)] text-white ring-2 ring-[var(--brand-yellow)]/80">
+                <Icon className="h-5 w-5" />
+              </div>
+            </div>
+
+            <h3 className="mt-4 text-base md:text-lg font-semibold text-[var(--brand-navy)]">{t}</h3>
+            <p className="mt-2 text-sm text-[var(--brand-navy)]/80">{d}</p>
+
+            {/* tiny accent line */}
+            <span className="mt-4 inline-block h-1 w-14 rounded-full bg-[var(--brand-yellow)]" />
           </motion.li>
         ))}
-      </ol>
+      </motion.ol>
 
-      <div className="mt-6 flex gap-4">
-        <Link href="/how-it-works" className="px-5 py-2.5 rounded-xl2 bg-brand-accent text-black font-medium shadow-soft">
-          Learn How It Works → Apply
+      {/* CTAs */}
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link href="/how-it-works" className="btn-page">
+          Learn How It Works
         </Link>
         <a
           href="https://member.myscoreiq.com/get-fico-max.aspx?offercode=432139TL"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-5 py-2.5 rounded-xl2 border border-white/20 hover:border-white/40"
+          className="btn-page-outline"
         >
           Check Your FICO
         </a>
       </div>
-    </>
+    </section>
   );
 }

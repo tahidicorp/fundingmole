@@ -1,18 +1,87 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* === Theme Tokens === */
 :root {
-  --brand-bg: #0B132B;
-  --brand-fg: #F2F4F7;
-  --brand-accent: #F28705;
-  --brand-muted: #97A3B6;
-  --brand-surface: #111827;
+  --brand-navy: #0B132B;   /* deep navy for navbars & buttons */
+  --brand-yellow: #FFD60A; /* bright accent for CTAs */
+  --brand-white: #FFFFFF;  /* page background */
+  --brand-border: #E5E7EB; /* light borders */
+  --brand-text: #0B132B;  
+  --brand-muted: #6B7280;  /* secondary text on white */
 }
 
-html, body { background: var(--brand-bg); color: var(--brand-fg); }
+/* === Base Styles === */
+html, body {
+  background: var(--brand-white); /* page background is white */
+  color: var(--brand-text);       /* default text color */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.5;
+}
 
+/* === Layout Container === */
 .container {
   width: 100%;
   margin: 0 auto;
   padding: 0 1rem;
+  max-width: 1280px;
+}
+
+/* === Buttons === */
+.btn-page {
+  @apply inline-flex items-center justify-center rounded-xl2 px-5 py-3 font-medium shadow-soft;
+  background: var(--brand-navy);
+  color: var(--brand-white);
+  transition: color .15s ease, filter .15s ease, transform .15s ease;
+}
+.btn-page:hover {
+  color: var(--brand-yellow);   /* text turns yellow */
+  filter: brightness(1.05);
+}
+.btn-page:active { transform: translateY(0.5px); }
+
+.btn-page-outline {
+  @apply inline-flex items-center justify-center rounded-xl2 px-5 py-3 font-medium;
+  border: 1px solid var(--brand-navy);
+  color: var(--brand-navy);
+  background: transparent;
+  transition: all .15s ease;
+}
+.btn-page-outline:hover {
+  background: var(--brand-navy);
+  color: var(--brand-yellow);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center rounded-xl2 px-5 py-3 font-semibold shadow-soft;
+  background: var(--brand-yellow);
+  color: var(--brand-navy);
+  transition: filter .15s ease;
+}
+.btn-accent:hover { filter: brightness(0.95); }
+
+/* === Cards / Surfaces === */
+.card {
+  @apply rounded-xl2 bg-white border border-[var(--brand-border)] shadow-soft;
+}
+
+/* === Navy Sections (Navbar/Footer) === */
+.surface-navy {
+  background: var(--brand-navy);
+  color: var(--brand-white);
+}
+.link-on-navy {
+  color: rgba(255,255,255,0.8);
+}
+.link-on-navy:hover {
+  color: #fff;
+}
+
+/* === Accent Chip === */
+.chip-accent {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  background: var(--brand-yellow);
+  color: var(--brand-navy);
 }
